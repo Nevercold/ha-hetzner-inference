@@ -1,0 +1,115 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Service is already configured"
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "unknown": "Unexpected error"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "API key"
+                },
+                "data_description": {
+                    "api_key": "The Inference token from the Hetzner Console"
+                },
+                "description": "The Inference token is no longer valid. Enter a new token.",
+                "title": "Authentication expired for {name}"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API key"
+                },
+                "data_description": {
+                    "api_key": "The Inference token from the Hetzner Console"
+                }
+            }
+        }
+    },
+    "config_subentries": {
+        "ai_task_data": {
+            "abort": {
+                "cannot_connect": "Failed to connect",
+                "entry_not_loaded": "The main integration entry is not loaded. Please ensure the integration is loaded before reconfiguring.",
+                "invalid_auth": "Invalid authentication",
+                "unknown": "Unexpected error"
+            },
+            "entry_type": "AI task",
+            "initiate_flow": {
+                "reconfigure": "Reconfigure AI task",
+                "user": "Add AI task"
+            },
+            "step": {
+                "init": {
+                    "data": {
+                        "model": "Model"
+                    },
+                    "data_description": {
+                        "model": "The model to use for the AI task. Only models that accept images can handle attachments."
+                    },
+                    "description": "Configure the AI task"
+                }
+            }
+        },
+        "conversation": {
+            "abort": {
+                "cannot_connect": "Failed to connect",
+                "entry_not_loaded": "The main integration entry is not loaded. Please ensure the integration is loaded before reconfiguring.",
+                "invalid_auth": "Invalid authentication",
+                "unknown": "Unexpected error"
+            },
+            "entry_type": "Conversation agent",
+            "initiate_flow": {
+                "reconfigure": "Reconfigure conversation agent",
+                "user": "Add conversation agent"
+            },
+            "step": {
+                "init": {
+                    "data": {
+                        "llm_hass_api": "AI tools",
+                        "model": "Model",
+                        "prompt": "Instructions"
+                    },
+                    "data_description": {
+                        "llm_hass_api": "**Device control** only accesses the entities you expose to voice assistants. **Home Assistant** accesses everything and only works for administrators, not voice assistant devices.",
+                        "model": "The model to use for the conversation agent",
+                        "prompt": "Instruct how the LLM should respond. This can be a template."
+                    },
+                    "description": "Configure the conversation agent"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Error communicating with the Hetzner Inference API"
+        },
+        "cannot_connect": {
+            "message": "Unable to connect to the Hetzner Inference API"
+        },
+        "empty_response": {
+            "message": "The Hetzner Inference API returned an empty response"
+        },
+        "invalid_auth": {
+            "message": "The Inference token is invalid"
+        },
+        "json_parse_error": {
+            "message": "The Hetzner Inference API returned a response that is not valid JSON"
+        },
+        "rate_limited": {
+            "message": "The Hetzner Inference API rate limit or monthly token limit was reached"
+        },
+        "response_not_found": {
+            "message": "The Hetzner Inference API did not return an answer"
+        },
+        "tool_args_parse_error": {
+            "message": "The Hetzner Inference API returned invalid tool arguments"
+        },
+        "unsupported_attachment": {
+            "message": "Attachments of type {mime_type} are not supported, only images"
+        }
+    }
+}

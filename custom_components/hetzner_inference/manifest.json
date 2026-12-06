@@ -1,0 +1,29 @@
+{
+  "domain": "hetzner_inference",
+  "name": "Hetzner Inference API",
+  "after_dependencies": [
+    "assist_pipeline",
+    "intent"
+  ],
+  "categories": [
+    "ai_voice.ai_models"
+  ],
+  "codeowners": [
+    "@Nevercold"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "dependencies": [
+    "conversation"
+  ],
+  "documentation": "https://github.com/Nevercold/ha-hetzner-inference",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Nevercold/ha-hetzner-inference/issues",
+  "requirements": [
+    "openai>=3.26.0"
+  ],
+  "version": "0.1.0"
+}
