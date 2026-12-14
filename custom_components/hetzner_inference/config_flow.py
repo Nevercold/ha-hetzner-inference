@@ -26,6 +26,9 @@ from homeassistant.helpers.selector import (
     SelectSelectorConfig,
     SelectSelectorMode,
     TemplateSelector,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 
 from . import HetznerInferenceConfigEntry
@@ -35,6 +38,14 @@ _LOGGER = logging.getLogger(__name__)
 
 # The model list does not tell chat and embedding models apart
 EMBEDDING_MODELS = {"baai/bge-m3"}
+
+STEP_USER_DATA_SCHEMA = probatio.Schema(
+    {
+        probatio.Required(probatio.Secret(CONF_API_KEY)): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        )
+    }
+)
 
 
 class CannotConnect(HomeAssistantError):
@@ -114,9 +125,7 @@ class HetznerInferenceConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="user",
-            data_schema=probatio.Schema(
-                {probatio.Required(probatio.Secret(CONF_API_KEY)): str}
-            ),
+            data_schema=STEP_USER_DATA_SCHEMA,
             errors=errors,
         )
 
@@ -138,9 +147,7 @@ class HetznerInferenceConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=probatio.Schema(
-                {probatio.Required(probatio.Secret(CONF_API_KEY)): str}
-            ),
+            data_schema=STEP_USER_DATA_SCHEMA,
             errors=errors,
         )
 
